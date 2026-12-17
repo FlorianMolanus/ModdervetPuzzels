@@ -1,7 +1,7 @@
 import {Command} from 'commander';
 const program = new Command();
-const fs = require("fs");
-const readline = require("readline/promises");
+import fs from "node:fs";
+import readline from "node:readline/promises";
 
 const DATA_FILE = "scores.json"
 
