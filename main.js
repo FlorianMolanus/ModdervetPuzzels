@@ -78,7 +78,7 @@ program.command('get-scores')
       }
       for (const participant of month.rest) {
         if (scores.has(participant)) {
-          scores.set(participant, scores.get(participant + 1));
+          scores.set(participant, scores.get(participant) + 1);
         } else {
           scores.set(participant, 1);
         }

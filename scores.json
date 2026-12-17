@@ -1,3 +1,20 @@
 {
-  "months": {}
+  "months": {
+    "11": {
+      "first": [
+        "joy"
+      ],
+      "rest": []
+    },
+    "12": {
+      "first": [
+        "michel",
+        "xander",
+        "joy"
+      ],
+      "rest": [
+        "jurjen"
+      ]
+    }
+  }
 }
