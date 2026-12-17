@@ -6,7 +6,7 @@ import readline from "node:readline/promises";
 const DATA_FILE = "scores.json"
 
 function getJson() {
-  if (!fs.existsSync(DATA_FILE)) {
+  if (!fs.existsSync(DATA_FILE) || fs.statSync(DATA_FILE).size === 0) {
     return { months: [] };
   }
 
@@ -32,25 +32,26 @@ program.command('new-submission')
   .argument("<string>", "Participant name")
   .option("--month <int>", "month number", parseInt)
   .action((str, options) => {
+    const name = str.toLowerCase();
     const data = getJson();
     var date = new Date();
     var month = options.month ?? (date.getMonth() + 1);
 
     if (!data.months[month]) {
-      data.months[month] = { "num": month, "first": [str], "rest": []};
+      data.months[month] = { "num": month, "first": [name], "rest": []};
     } else {
       firstArray = data.months[month].first;
       restArray = data.months[month].rest;
       if (firstArray.length < 3) {
-        firstArray.push(str);
+        firstArray.push(name);
       } else {
-        restArray.push(str);
+        restArray.push(name);
       }
     }
 
 
     saveJson(data);
-    console.log("Submission for " + str + "saved. Get scores with get-scores.");
+    console.log("Submission for " + name + "saved. Get scores with get-scores.");
   });
 
 program.command('get-scores')
