@@ -61,14 +61,14 @@ program.command('new-submission')
 
 program.command('get-scores')
   .description("Get scores of all participants")
-  .option("--last")
-  .action((str, options) => {
+  .option("--month <int>", "specific month number", parseInt)
+  .action((options) => {
     const data = getJson();
     var months = Object.values(data.months);
     var len = months.length;
-    if (options.last) {
-      var last = months[len - 1];
-      months = [last];
+    if (options.month != null) {
+      const month = data.months[options.month];
+      months = [month];
       len = 1;
     }
 
