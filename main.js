@@ -7,7 +7,7 @@ const DATA_FILE = "scores.json"
 
 function getJson() {
   if (!fs.existsSync(DATA_FILE) || fs.statSync(DATA_FILE).size === 0) {
-    return { months: [] };
+    return { months: {} };
   }
 
   return JSON.parse(fs.readFileSync(DATA_FILE, 'utf8'));
@@ -51,7 +51,7 @@ program.command('new-submission')
 
 
     saveJson(data);
-    console.log("Submission for " + name + "saved. Get scores with get-scores.");
+    console.log("Submission for " + name + " saved. Get scores with get-scores.");
   });
 
 program.command('get-scores')
@@ -59,7 +59,7 @@ program.command('get-scores')
   .option("--last")
   .action((str, options) => {
     const data = getJson();
-    var months = data.months;
+    var months = Object.values(data.months);
     var len = months.length;
     if (options.last) {
       var last = months[len - 1];
