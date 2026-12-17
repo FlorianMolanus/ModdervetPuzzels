@@ -38,10 +38,10 @@ program.command('new-submission')
     var month = options.month ?? (date.getMonth() + 1);
 
     if (!data.months[month]) {
-      data.months[month] = { "num": month, "first": [name], "rest": []};
+      data.months[month] = {"first": [name], "rest": []};
     } else {
-      firstArray = data.months[month].first;
-      restArray = data.months[month].rest;
+      var firstArray = data.months[month].first;
+      var restArray = data.months[month].rest;
       if (firstArray.length < 3) {
         firstArray.push(name);
       } else {
