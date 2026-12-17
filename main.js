@@ -56,7 +56,33 @@ program.command('get-scores')
   .description("Get scores of all participants")
   .option("--last")
   .action((str, options) => {
-    
+    const data = getJson();
+    var months = data.months;
+    var len = months.length;
+    if (options.last) {
+      var last = months[len - 1];
+      months = [last];
+    }
+
+    const scores = new Map();
+    for (var i = 0; i < len; i++) {
+      var month = months[i];
+      for (const participant of month.first) {
+        if (scores.has(participant)) {
+          scores.set(participant, scores.get(participant + 2));
+        } else {
+          scores.set(participant, 2);
+        }
+      }
+      for (const participant of month.rest) {
+        if (scores.has(participant)) {
+          scores.set(participant, scores.get(participant + 1));
+        } else {
+          scores.set(participant, 1);
+        }
+      }
+    }
+    console.log(scores);
   })
 
 program.parse();
