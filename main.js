@@ -64,6 +64,7 @@ program.command('get-scores')
     if (options.last) {
       var last = months[len - 1];
       months = [last];
+      len = 1;
     }
 
     const scores = new Map();
@@ -71,7 +72,7 @@ program.command('get-scores')
       var month = months[i];
       for (const participant of month.first) {
         if (scores.has(participant)) {
-          scores.set(participant, scores.get(participant + 2));
+          scores.set(participant, scores.get(participant) + 2);
         } else {
           scores.set(participant, 2);
         }
@@ -84,7 +85,32 @@ program.command('get-scores')
         }
       }
     }
-    console.log(scores);
+
+    const sortedScores = Array.from(scores)
+      .sort((a, b) => b[1] - a[1])
+      .map(([participant, score], index) => ({
+        Rank: index + 1,
+        Participant: participant,
+        Score: score
+      }));
+
+    console.log( "Scoreboard: ")
+    console.log(
+      "Rank".padEnd(8) + 
+      "Participant".padEnd(18) + 
+      "Score"
+    );
+
+    console.log("-".repeat(34));
+
+    for (const { Rank, Participant, Score } of sortedScores) {
+      console.log(
+        String(Rank).padEnd(8) +
+        Participant.padEnd(18) +
+        Score
+      );
+    }
+
   });
 
 program.command("reset")
