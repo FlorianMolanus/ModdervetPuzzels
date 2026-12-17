@@ -1,6 +1,7 @@
 import {Command} from 'commander';
 const program = new Command();
 const fs = require("fs");
+const readline = require("readline/promises");
 
 const DATA_FILE = "scores.json"
 
@@ -83,7 +84,29 @@ program.command('get-scores')
       }
     }
     console.log(scores);
-  })
+  });
+
+program.command("reset")
+  .description("reset the whole scoreboard")
+  .action(async () => {
+    const rl = readline.createInterface({
+      input: process.stdin,
+      output: process.stdout
+    });
+
+    const answer = await rl.question(
+      "Are you sure you want to reset the scoreboard? (y/n): "
+    )
+
+    rl.close();
+
+    if (answer.toLowerCase !== 'y') {
+      console.log("Reset cancelled.");
+      return;
+    } 
+    saveJson({ months: [] });
+    console.log("Scoreboard succesfully reset.");
+  });
 
 program.parse();
 
