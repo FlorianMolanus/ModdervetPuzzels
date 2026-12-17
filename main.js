@@ -105,7 +105,7 @@ program.command("reset")
       console.log("Reset cancelled.");
       return;
     } 
-    saveJson({ months: [] });
+    saveJson({ months: {} });
     console.log("Scoreboard succesfully reset.");
   });
 
