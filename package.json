@@ -1,6 +1,12 @@
 {
+  "name": "puzzeloplossing-cli",
+  "version": "0.0.1",
   "dependencies": {
     "commander": "^14.0.3"
   },
-  "type": "module"
+  "type": "module",
+
+  "bin": {
+    "puzzle": "./main.js"
+  }
 }
