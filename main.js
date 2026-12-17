@@ -4,8 +4,11 @@ import {Command} from 'commander';
 const program = new Command();
 import fs from "node:fs";
 import readline from "node:readline/promises";
+import { fileURLToPath } from 'node:url';
 
-const DATA_FILE = "scores.json"
+const DATA_FILE = fileURLToPath(
+  new URL("./scores.json", import.meta.url)
+);
 
 function getJson() {
   if (!fs.existsSync(DATA_FILE) || fs.statSync(DATA_FILE).size === 0) {

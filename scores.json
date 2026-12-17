@@ -2,18 +2,31 @@
   "months": {
     "11": {
       "first": [
-        "joy"
+        "michel",
+        "joy",
+        "xander"
       ],
-      "rest": []
+      "rest": [
+        "jurjen",
+        "karel",
+        "selma",
+        "heert",
+        "anujin",
+        "froukje"
+      ]
     },
     "12": {
       "first": [
         "michel",
-        "xander",
-        "joy"
+        "joy",
+        "xander"
       ],
       "rest": [
-        "jurjen"
+        "karel",
+        "sybren",
+        "jurjen",
+        "selma",
+        "heert"
       ]
     }
   }
